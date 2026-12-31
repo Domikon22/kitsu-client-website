@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,398 +6,77 @@
 <meta name="theme-color" content="#100b16">
 <title>Kitsu Client | Make Minecraft Yours</title>
 <meta name="description" content="Discover Kitsu Client, a Minecraft client focused on customization, performance and companion pets.">
-
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
-:root {
-  --pink: #ff55b8;
-  --pink2: #ff83cc;
-  --bg: #100b16;
-  --card: #1b1422;
-  --text: #f8f3fa;
-  --muted: #a99caf;
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: Inter, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  overflow-x: hidden;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background:
-    radial-gradient(ellipse at 50% 10%, #76204b33, transparent 55%),
-    radial-gradient(ellipse at 90% 60%, #47205b22, transparent 45%);
-}
-
-a { color: inherit; text-decoration: none; }
-
-nav {
-  height: 76px;
-  padding: 0 8%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #ffffff0d;
-  background: #100b16cc;
-  backdrop-filter: blur(18px);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 900;
-  font-size: 19px;
-  letter-spacing: -1px;
-}
-
-.logo-mark {
-  width: 39px;
-  height: 39px;
-  border-radius: 12px;
-  background: linear-gradient(135deg,#ff83cc,#d52c91);
-  display: grid;
-  place-items: center;
-  color: #210b1a;
-  font-size: 23px;
-  font-weight: 900;
-  box-shadow: 0 0 25px #ff55b833;
-}
-
-.logo span { color: var(--pink); }
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.nav-links a:hover { color: var(--pink); }
-
-.nav-button, .primary-button {
-  background: linear-gradient(135deg,#ff75c7,#e93b9f);
-  color: #210b1a;
-  padding: 12px 19px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 800;
-  transition: .25s;
-  display: inline-block;
-}
-
-.nav-button:hover, .primary-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 30px #ff55b844;
-}
-
-.hero {
-  min-height: 690px;
-  padding: 125px 20px 110px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  justify-content: center;
-  position: relative;
-}
-
-.announcement {
-  border: 1px solid #ff55b844;
-  background: #ff55b811;
-  color: var(--pink2);
-  padding: 9px 16px;
-  border-radius: 30px;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 32px;
-  animation: fadeUp .8s both;
-}
-
-.hero h1 {
-  font-size: clamp(55px,10vw,105px);
-  line-height: 1;
-  letter-spacing: -8px;
-  font-weight: 900;
-  animation: fadeUp .8s .1s both;
-}
-
-.hero h1 span {
-  color: var(--pink);
-  text-shadow: 0 0 60px #ff55b844;
-}
-
-.hero p {
-  max-width: 590px;
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.8;
-  margin: 27px 0 32px;
-  animation: fadeUp .8s .2s both;
-}
-
-.hero-buttons {
-  display: flex;
-  gap: 13px;
-  flex-wrap: wrap;
-  justify-content: center;
-  animation: fadeUp .8s .3s both;
-}
-
-.secondary-button {
-  border: 1px solid #ffffff22;
-  padding: 12px 19px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 700;
-  transition: .25s;
-}
-
-.secondary-button:hover {
-  border-color: var(--pink);
-  color: var(--pink);
-}
-
-.version {
-  margin-top: 32px;
-  color: #85778b;
-  font-size: 11px;
-}
-
-.section {
-  padding: 100px 9%;
-  max-width: 1450px;
-  margin: auto;
-}
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 55px;
-}
-
-.eyebrow {
-  color: var(--pink);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-
-.section-heading h2 {
-  font-size: clamp(30px,5vw,47px);
-  margin: 15px 0;
-  letter-spacing: -2px;
-}
-
-.section-heading p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 19px;
-}
-
-.feature-card {
-  background: linear-gradient(145deg,#211729,#17111e);
-  border: 1px solid #ffffff0c;
-  border-radius: 17px;
-  padding: 30px;
-  transition: .3s;
-}
-
-.feature-card:hover {
-  transform: translateY(-6px);
-  border-color: #ff55b855;
-  box-shadow: 0 15px 40px #00000033;
-}
-
-.feature-icon {
-  width: 45px;
-  height: 45px;
-  display: grid;
-  place-items: center;
-  background: #ff55b818;
-  border: 1px solid #ff55b833;
-  border-radius: 13px;
-  font-size: 21px;
-  margin-bottom: 22px;
-}
-
-.feature-card h3 {
-  font-size: 16px;
-  margin-bottom: 12px;
-}
-
-.feature-card p {
-  font-size: 12px;
-  line-height: 1.8;
-  color: var(--muted);
-}
-
-.pets {
-  background: linear-gradient(120deg,#211327,#30152b,#17111e);
-  border: 1px solid #ff55b822;
-  border-radius: 24px;
-  padding: 65px 30px;
-  text-align: center;
-}
-
-.pets h2 {
-  font-size: 38px;
-  margin: 15px 0;
-  letter-spacing: -2px;
-}
-
-.pets p {
-  color: var(--muted);
-  max-width: 570px;
-  margin: 0 auto;
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-.pet-tags {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 28px;
-}
-
-.pet-tags span {
-  background: #ff55b818;
-  border: 1px solid #ff55b833;
-  color: var(--pink2);
-  padding: 9px 14px;
-  border-radius: 30px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.download-box {
-  max-width: 750px;
-  margin: auto;
-  padding: 48px;
-  border-radius: 20px;
-  border: 1px solid #ff55b833;
-  background: linear-gradient(145deg,#211729,#17111e);
-  text-align: center;
-}
-
-.download-box h2 {
-  font-size: 34px;
-  letter-spacing: -1px;
-  margin-bottom: 14px;
-}
-
-.download-box p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-  margin-bottom: 26px;
-}
-
-.coming-soon {
-  display: inline-block;
-  background: #ff55b818;
-  border: 1px solid #ff55b844;
-  color: var(--pink2);
-  padding: 12px 22px;
-  border-radius: 9px;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-footer {
-  border-top: 1px solid #ffffff0d;
-  padding: 35px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-footer strong { color: var(--text); }
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media(max-width:800px) {
-  nav { padding: 0 5%; }
-  .nav-links { gap: 13px; font-size: 11px; }
-  .nav-button { display: none; }
-  .features { grid-template-columns: 1fr 1fr; }
-  .hero h1 { letter-spacing: -4px; }
-  .section { padding: 75px 6%; }
-}
-
-@media(max-width:520px) {
-  .nav-links a:nth-child(2) { display: none; }
-  .features { grid-template-columns: 1fr; }
-  .download-box { padding: 30px 18px; }
-  footer { justify-content: center; text-align: center; }
-}
+:root{--pink:#ff55b8;--pink2:#ff83cc;--bg:#100b16;--card:#1b1422;--text:#f8f3fa;--muted:#a99caf}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 10%,#76204b33,transparent 55%),radial-gradient(ellipse at 90% 60%,#47205b22,transparent 45%)}
+a{color:inherit;text-decoration:none}
+nav{height:76px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff0d;background:#100b16cc;backdrop-filter:blur(18px);position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:19px;letter-spacing:-1px}
+.logo-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#ff83cc,#d52c91);display:grid;place-items:center;color:#210b1a;font-size:23px;font-weight:900;box-shadow:0 0 25px #ff55b833}
+.logo span{color:var(--pink)}
+.nav-links{display:flex;align-items:center;gap:32px;color:var(--muted);font-size:13px;font-weight:600}
+.nav-links a:hover{color:var(--pink)}
+.nav-button,.primary-button{background:linear-gradient(135deg,#ff75c7,#e93b9f);color:#210b1a;padding:12px 19px;border-radius:10px;font-size:13px;font-weight:800;transition:.25s;display:inline-block}
+.nav-button:hover,.primary-button:hover{transform:translateY(-3px);box-shadow:0 8px 30px #ff55b844}
+.hero{min-height:690px;padding:125px 20px 110px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;position:relative}
+.announcement{border:1px solid #ff55b844;background:#ff55b811;color:var(--pink2);padding:9px 16px;border-radius:30px;font-size:12px;font-weight:700;margin-bottom:32px;animation:fadeUp .8s both}
+.hero h1{font-size:clamp(55px,10vw,105px);line-height:1;letter-spacing:-8px;font-weight:900;animation:fadeUp .8s .1s both}
+.hero h1 span{color:var(--pink);text-shadow:0 0 60px #ff55b844}
+.hero p{max-width:590px;color:var(--muted);font-size:16px;line-height:1.8;margin:27px 0 32px;animation:fadeUp .8s .2s both}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;justify-content:center;animation:fadeUp .8s .3s both}
+.secondary-button{border:1px solid #ffffff22;padding:12px 19px;border-radius:10px;font-size:13px;font-weight:700;transition:.25s}
+.secondary-button:hover{border-color:var(--pink);color:var(--pink)}
+.version{margin-top:32px;color:#85778b;font-size:11px}
+.section{padding:100px 9%;max-width:1450px;margin:auto}
+.section-heading{text-align:center;margin-bottom:55px}
+.eyebrow{color:var(--pink);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.section-heading h2{font-size:clamp(30px,5vw,47px);margin:15px 0;letter-spacing:-2px}
+.section-heading p{color:var(--muted);font-size:14px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}
+.feature-card{background:linear-gradient(145deg,#211729,#17111e);border:1px solid #ffffff0c;border-radius:17px;padding:30px;transition:.3s}
+.feature-card:hover{transform:translateY(-6px);border-color:#ff55b855;box-shadow:0 15px 40px #00000033}
+.feature-icon{width:45px;height:45px;display:grid;place-items:center;background:#ff55b818;border:1px solid #ff55b833;border-radius:13px;font-size:21px;margin-bottom:22px}
+.feature-card h3{font-size:16px;margin-bottom:12px}
+.feature-card p{font-size:12px;line-height:1.8;color:var(--muted)}
+.pets{background:linear-gradient(120deg,#211327,#30152b,#17111e);border:1px solid #ff55b822;border-radius:24px;padding:65px 30px;text-align:center}
+.pets h2{font-size:38px;margin:15px 0;letter-spacing:-2px}
+.pets p{color:var(--muted);max-width:570px;margin:0 auto;font-size:14px;line-height:1.8}
+.pet-tags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px}
+.pet-tags span{background:#ff55b818;border:1px solid #ff55b833;color:var(--pink2);padding:9px 14px;border-radius:30px;font-size:11px;font-weight:700}
+.download-box{max-width:750px;margin:auto;padding:48px;border-radius:20px;border:1px solid #ff55b833;background:linear-gradient(145deg,#211729,#17111e);text-align:center}
+.download-box h2{font-size:34px;letter-spacing:-1px;margin-bottom:14px}
+.download-box p{color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:26px}
+.download-meta{margin-top:22px;color:#85778b;font-size:11px;line-height:1.8}
+footer{border-top:1px solid #ffffff0d;padding:35px 8%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:11px}
+footer strong{color:var(--text)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:800px){nav{padding:0 5%}.nav-links{gap:13px;font-size:11px}.nav-button{display:none}.features{grid-template-columns:1fr 1fr}.hero h1{letter-spacing:-4px}.section{padding:75px 6%}}
+@media(max-width:520px){.nav-links a:nth-child(2){display:none}.features{grid-template-columns:1fr}.download-box{padding:30px 18px}footer{justify-content:center;text-align:center}}
 </style>
 </head>
-
 <body>
-
 <nav>
-  <a class="logo" href="#">
-    <div class="logo-mark">K</div>
-    KITSU<span>CLIENT</span>
-  </a>
-
+  <a class="logo" href="#"><div class="logo-mark">K</div>KITSU<span>CLIENT</span></a>
   <div class="nav-links">
     <a href="#features">Features</a>
     <a href="#pets">Pets</a>
     <a href="#download">Download</a>
   </div>
-
   <a class="nav-button" href="#download">Get Kitsu →</a>
 </nav>
 
 <header class="hero">
-  <div class="announcement">✦ KITSU CLIENT · VERSION 1.2</div>
-
+  <div class="announcement">✦ KITSU CLIENT · VERSION 1.4</div>
   <h1>MAKE MINECRAFT<br><span>YOURS.</span></h1>
-
-  <p>
-    A different way to experience Minecraft.
-    Customize your gameplay, explore unique features
-    and bring your favorite companions into your world.
-  </p>
-
+  <p>A different way to experience Minecraft. Customize your gameplay, explore unique features and bring your favorite companions into your world.</p>
   <div class="hero-buttons">
-    <a href="#download" class="primary-button">Explore Kitsu Client ↗</a>
+    <a href="#download" class="primary-button">Download Kitsu Launcher ↗</a>
     <a href="#features" class="secondary-button">Discover Features</a>
   </div>
-
   <div class="version">FABRIC MOD · CUSTOMIZATION · COMPANION PETS</div>
 </header>
 
@@ -408,43 +86,13 @@ footer strong { color: var(--text); }
     <h2>More than just a client.</h2>
     <p>Everything you need to make Minecraft feel like yours.</p>
   </div>
-
   <div class="features">
-    <div class="feature-card">
-      <div class="feature-icon">⚡</div>
-      <h3>Performance</h3>
-      <p>Performance-focused features and useful tools for a smoother Minecraft experience.</p>
-    </div>
-
-    <div class="feature-card">
-      <div class="feature-icon">🎨</div>
-      <h3>Custom HUD</h3>
-      <p>Customize your HUD with useful information, displays and visual options.</p>
-    </div>
-
-    <div class="feature-card">
-      <div class="feature-icon">⚔️</div>
-      <h3>PvP Utilities</h3>
-      <p>Useful gameplay utilities including CPS, crosshair, zoom and Freelook.</p>
-    </div>
-
-    <div class="feature-card">
-      <div class="feature-icon">🐾</div>
-      <h3>Companion Pets</h3>
-      <p>Bring unique companions into your Minecraft worlds and let them follow you.</p>
-    </div>
-
-    <div class="feature-card">
-      <div class="feature-icon">✨</div>
-      <h3>Cosmetics</h3>
-      <p>Personalize your experience with custom cosmetics, capes and visual features.</p>
-    </div>
-
-    <div class="feature-card">
-      <div class="feature-icon">🖥️</div>
-      <h3>Custom Interface</h3>
-      <p>A custom Main Menu, Pause Menu and animated interface elements.</p>
-    </div>
+    <div class="feature-card"><div class="feature-icon">⚡</div><h3>Performance</h3><p>Performance-focused features and useful tools for a smoother Minecraft experience.</p></div>
+    <div class="feature-card"><div class="feature-icon">🎨</div><h3>Custom HUD</h3><p>Customize your HUD with useful information, displays and visual options.</p></div>
+    <div class="feature-card"><div class="feature-icon">⚔️</div><h3>PvP Utilities</h3><p>Useful gameplay utilities including CPS, crosshair, zoom and Freelook.</p></div>
+    <div class="feature-card"><div class="feature-icon">🐾</div><h3>Companion Pets</h3><p>Bring unique companions into your Minecraft worlds and let them follow you.</p></div>
+    <div class="feature-card"><div class="feature-icon">✨</div><h3>Cosmetics</h3><p>Personalize your experience with custom cosmetics, capes and visual features.</p></div>
+    <div class="feature-card"><div class="feature-icon">🖥️</div><h3>Custom Interface</h3><p>A custom Main Menu, Pause Menu and animated interface elements.</p></div>
   </div>
 </section>
 
@@ -452,18 +100,8 @@ footer strong { color: var(--text); }
   <div class="pets">
     <div class="eyebrow">Your world, your companions</div>
     <h2>Meet your new companions.</h2>
-    <p>
-      Kitsu Client brings unique companion pets to Minecraft.
-      Discover character-inspired pets, One Piece companions
-      and even add your own custom pets using skin files.
-    </p>
-
-    <div class="pet-tags">
-      <span>Anime Companions</span>
-      <span>One Piece Pets</span>
-      <span>Custom Pets</span>
-      <span>Pet Animations</span>
-    </div>
+    <p>Kitsu Client brings unique companion pets to Minecraft. Discover character-inspired pets, One Piece companions and even add your own custom pets using skin files.</p>
+    <div class="pet-tags"><span>Anime Companions</span><span>One Piece Pets</span><span>Custom Pets</span><span>Pet Animations</span></div>
   </div>
 </section>
 
@@ -473,14 +111,12 @@ footer strong { color: var(--text); }
     <h2>Your Minecraft experience awaits.</h2>
     <p>Join the Kitsu Client community and stay updated.</p>
   </div>
-
   <div class="download-box">
-    <h2>Kitsu Client v1.2</h2>
-    <p>
-      The latest release is currently awaiting platform approval.
-      Official downloads will be available here once approved.
-    </p>
-    <span class="coming-soon">COMING SOON</span>
+    <div class="eyebrow">Official Windows Launcher</div>
+    <h2>Kitsu Launcher 1.0.7</h2>
+    <p>Download the official Kitsu Launcher for Windows. Install Kitsu Client and start playing Minecraft with your own customized experience.</p>
+    <a href="https://github.com/Domikon22/kitsu-client-website/releases/latest/download/KitsuLauncher-Setup-1.0.7.exe" class="primary-button">Download for Windows ↓</a>
+    <div class="download-meta">VERSION 1.0.7 · WINDOWS · OFFICIAL RELEASE</div>
   </div>
 </section>
 
@@ -488,6 +124,5 @@ footer strong { color: var(--text); }
   <div><strong>KITSU CLIENT</strong> · by Domikon Developments</div>
   <div>© 2026 Domikon Developments. All rights reserved.</div>
 </footer>
-
 </body>
 </html>
